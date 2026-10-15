@@ -1,4 +1,4 @@
-#include <stdio.h>
+#include<iostream>
 
 /*                  
                     DIFFIE-HELLMAN ALGORITHM
@@ -9,14 +9,15 @@
 long long int power(int base,int exponent,int mod) {
     long long int t;
 
-    if (exponent==1){
+    if(exponent==1){
         return base % mod;
     }
+
     t=power(base,exponent/2,mod);
 
-    if (exponent%2==0){
+    if(exponent%2==0){
         return (t*t)%mod;
-    } else {
+    }else{
         return (((t*t)%mod)*base)%mod;
     }
 }
@@ -32,7 +33,7 @@ int main() {
     int UserA_Private_Key,UserA_Public_Value;
 
     printf("Enter the private key of User A: ");
-    scanf("%d", &UserA_Private_Key);
+    scanf("%d",&UserA_Private_Key);
 
     //User A public value=(g^x)%p
     UserA_Public_Value = power(
@@ -44,7 +45,7 @@ int main() {
     int UserB_Private_Key, UserB_Public_Value;
 
     printf("Enter the private key of User B: ");
-    scanf("%d", &UserB_Private_Key);
+    scanf("%d",&UserB_Private_Key);
 
     // User B public value=(g^y)%p
     UserB_Public_Value = power(
