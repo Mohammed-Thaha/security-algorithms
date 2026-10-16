@@ -1,4 +1,4 @@
-#include<iostream>
+#include<stdio.h>
 
 /*                  
                     DIFFIE-HELLMAN ALGORITHM
@@ -42,6 +42,7 @@ int main() {
         PrimeNumber
     );
 
+    //User B
     int UserB_Private_Key, UserB_Public_Value;
 
     printf("Enter the private key of User B: ");
